@@ -1,0 +1,45 @@
+name: Release Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout
+
+  deploy-sbx:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    environment:
+      name: sbx
+
+    steps:
+      - name: Check which environment
+        run: echo "Hello from {{ env.ENVIRONMENT }}"
+
+  deploy-uat:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    environment:
+      name: uat
+
+    steps:
+      - name: Check which environment
+        run: echo "Hello from {{ env.ENVIRONMENT }}"
+
+  deploy-prd:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    environment:
+      name: prd
+
+    steps:
+      - name: Check which environment
+        run: echo "Hello from {{ env.ENVIRONMENT }}"
