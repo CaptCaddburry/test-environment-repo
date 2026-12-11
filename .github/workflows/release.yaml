@@ -25,7 +25,7 @@ jobs:
         run: echo "Hello from {{ env.ENVIRONMENT }}"
 
   deploy-uat:
-    needs: build-and-test
+    needs: deploy-sbx
     runs-on: ubuntu-latest
     environment:
       name: uat
@@ -35,7 +35,7 @@ jobs:
         run: echo "Hello from {{ env.ENVIRONMENT }}"
 
   deploy-prd:
-    needs: build-and-test
+    needs: deploy-uat
     runs-on: ubuntu-latest
     environment:
       name: prd
