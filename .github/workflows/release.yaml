@@ -22,7 +22,7 @@ jobs:
 
     steps:
       - name: Check which environment
-        run: echo "Hello from {{ vars.ENVIRONMENT }}"
+        run: echo "Hello from ${{ vars.ENVIRONMENT }}"
 
   deploy-uat:
     needs: deploy-sbx
@@ -32,7 +32,7 @@ jobs:
 
     steps:
       - name: Check which environment
-        run: echo "Hello from {{ vars.ENVIRONMENT }}"
+        run: echo "Hello from ${{ vars.ENVIRONMENT }}"
 
   deploy-prd:
     needs: deploy-uat
@@ -42,4 +42,4 @@ jobs:
 
     steps:
       - name: Check which environment
-        run: echo "Hello from {{ vars.ENVIRONMENT }}"
+        run: echo "Hello from ${{ vars.ENVIRONMENT }}"
