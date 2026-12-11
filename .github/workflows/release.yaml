@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: Check out repo
-        uses: actions/checkout
+        uses: actions/checkout@v7
 
   deploy-sbx:
     needs: build-and-test
