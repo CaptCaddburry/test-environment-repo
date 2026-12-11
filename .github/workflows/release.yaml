@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: Check out repo
-        uses: actions/checkout
+        uses: actions/checkout@v7
 
   deploy-sbx:
     needs: build-and-test
@@ -22,24 +22,24 @@ jobs:
 
     steps:
       - name: Check which environment
-        run: echo "Hello from {{ env.ENVIRONMENT }}"
+        run: echo "Hello from ${{ vars.ENVIRONMENT }}"
 
   deploy-uat:
-    needs: build-and-test
+    needs: deploy-sbx
     runs-on: ubuntu-latest
     environment:
       name: uat
 
     steps:
       - name: Check which environment
-        run: echo "Hello from {{ env.ENVIRONMENT }}"
+        run: echo "Hello from ${{ vars.ENVIRONMENT }}"
 
   deploy-prd:
-    needs: build-and-test
+    needs: deploy-uat
     runs-on: ubuntu-latest
     environment:
       name: prd
 
     steps:
       - name: Check which environment
-        run: echo "Hello from {{ env.ENVIRONMENT }}"
+        run: echo "Hello from ${{ vars.ENVIRONMENT }}"
